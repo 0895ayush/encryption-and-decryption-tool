@@ -4,6 +4,10 @@ CipherVault is a local Flask application for password-based file encryption and
 decryption. It uses AES-256-GCM for authenticated encryption and keeps each
 account's operation history and saved outputs separate.
 
+**Live demo:** [Open CipherVault](https://ciphervault-demo.onrender.com) and
+create an account to try it. This is a sample-only demo; accounts and files may
+be lost when the free service restarts.
+
 ## Screenshots
 
 | Dashboard | Encrypt a file |
