@@ -50,6 +50,26 @@ The SQLite database is created at `instance/database.db`. Encryption outputs,
 decryption outputs, and temporary uploads are stored locally under their
 respective folders and are excluded from Git.
 
+## Deploy a sample demo to Render
+
+The repository includes a Render Blueprint in `render.yaml`. To create a
+public demo:
+
+1. Sign in to [Render](https://render.com) and choose **New → Blueprint**.
+2. Connect GitHub and select
+   [`0895ayush/encryption-and-decryption-tool`](https://github.com/0895ayush/encryption-and-decryption-tool).
+3. Review the `ciphervault-demo` service and deploy it using the configured
+   free plan. Render generates the `SECRET_KEY` for the service.
+4. Open the `onrender.com` URL shown on the service page.
+
+This Blueprint intentionally uses Render's ephemeral filesystem to avoid
+requiring a paid persistent disk. The SQLite database, accounts, and saved
+outputs can be lost when the service restarts or redeploys. The app receives
+uploaded files and passwords on the server and processes them there; use only
+synthetic demo files, never confidential data. The free service may sleep when
+idle and take time to wake up. This setup is for demonstration, not production
+storage.
+
 ## Encryption and decryption
 
 ### Encryption
