@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Encrypt a file | CipherVault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="tool-page">
+  <header class="tool-header">
+    <a class="tool-brand" href="{{ url_for('dashboard') }}">
+      <span class="tool-brand-mark" aria-hidden="true">C</span>
+      <span><strong>CipherVault</strong><small>FILE ENCRYPTION TOOL</small></span>
+    </a>
+    <a class="tool-back-link" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  </header>
+
+  <main class="tool-layout">
+    <section class="tool-card">
+      <div class="tool-eyebrow">
+        <span class="tool-icon encrypt-tool-icon" aria-hidden="true">
+          <svg class="icon"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        </span>
+        SECURE YOUR FILE
+      </div>
+      <h1>Encrypt a file</h1>
+      <p class="tool-intro">Choose a file and create a password to protect it with AES-256-GCM encryption.</p>
+
+      {% if error %}
+      <div class="form-alert" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form class="file-form" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field-label" for="file">Select file <span>Required</span></label>
+        <input class="file-input" id="file" name="file" type="file" required>
+
+        <label class="field-label" for="password">Password <span>Required</span></label>
+        <input class="text-input" id="password" name="password" type="password"
+               maxlength="1024" autocomplete="new-password" required>
+
+        <label class="field-label" for="confirm-password">
+          Confirm password <span>Optional</span>
+        </label>
+        <input class="text-input" id="confirm-password" name="confirm_password"
+               type="password" maxlength="1024" autocomplete="new-password">
+        <p class="field-hint">Enter it again to catch typing mistakes. If provided, it must match.</p>
+
+        <button class="button button-primary form-submit" type="submit">
+          Encrypt and download <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+
+      <div class="tool-notice">
+        <span class="notice-check" aria-hidden="true">OK</span>
+        A fresh salt and nonce are generated for every file.
+      </div>
+    </section>
+
+    <aside class="tool-aside">
+      <div class="aside-lock" aria-hidden="true">
+        <svg class="icon"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </div>
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h2>Only your password can unlock it.</h2>
+      <p>Your password derives a unique encryption key. The encrypted download includes the parameters needed for decryption, but never your password.</p>
+      <div class="aside-divider"></div>
+      <div class="aside-fact"><span class="fact-dot"></span><span><strong>Private by design</strong><br>Files are handled by this local app.</span></div>
+      <div class="aside-fact"><span class="fact-dot"></span><span><strong>Authenticated encryption</strong><br>Modified files will not decrypt.</span></div>
+    </aside>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

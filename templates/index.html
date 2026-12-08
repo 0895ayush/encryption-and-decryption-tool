@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>CipherVault | File Encryption Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3 19 6v5c0 4.5-2.9 8.1-7 10-4.1-1.9-7-5.5-7-10V6l7-3Z"/>
+      <rect x="9" y="10.5" width="6" height="5" rx="1"/>
+      <path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5"/>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6" height="6" rx="1.5"/>
+      <rect x="14" y="4" width="6" height="6" rx="1.5"/>
+      <rect x="4" y="14" width="6" height="6" rx="1.5"/>
+      <rect x="14" y="14" width="6" height="6" rx="1.5"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+    </symbol>
+    <symbol id="icon-unlock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8"/>
+      <path d="M12 8v4l2.5 1.5"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24">
+      <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Z"/>
+      <path d="M13 3v7h7M8 14h8M8 17h8"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="CipherVault dashboard">
+        <span class="brand-mark">
+          <svg class="icon"><use href="#icon-shield"/></svg>
+        </span>
+        <span class="brand-copy">
+          <strong>CipherVault</strong>
+          <small>FILE ENCRYPTION TOOL</small>
+        </span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview">
+          <svg class="icon"><use href="#icon-grid"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="{{ url_for('encrypt_page') }}">
+          <svg class="icon"><use href="#icon-lock"/></svg>
+          <span>Encrypt a file</span>
+        </a>
+        <a class="nav-link" href="{{ url_for('decrypt_page') }}">
+          <svg class="icon"><use href="#icon-unlock"/></svg>
+          <span>Decrypt a file</span>
+        </a>
+        <a class="nav-link" href="{{ url_for('history_page') }}">
+          <svg class="icon"><use href="#icon-clock"/></svg>
+          <span>Operation history</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon"><svg class="icon"><use href="#icon-shield"/></svg></span>
+        <strong>Your privacy comes first</strong>
+        <p>Files are protected with authenticated AES-256-GCM encryption.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Local workspace</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-label="Toggle navigation" aria-expanded="false"
+                aria-controls="sidebar">
+          <svg class="icon"><use href="#icon-menu"/></svg>
+        </button>
+        <div class="breadcrumb">Workspace <span>/</span> Dashboard</div>
+        <div class="account-controls">
+          <span class="user-badge">{{ current_user.username }}</span>
+          <form action="{{ url_for('logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="logout-button" type="submit">Sign out</button>
+          </form>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-section">
+          <div class="welcome-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE FILE WORKSPACE</div>
+            <h1>Your files,<br><span>protected.</span></h1>
+            <p>Encrypt sensitive files and keep your data in your hands. Simple, secure, and private by design.</p>
+            <div class="welcome-actions">
+              <a class="button button-primary" href="{{ url_for('encrypt_page') }}">
+                <svg class="icon"><use href="#icon-lock"/></svg>
+                Encrypt a file
+                <svg class="icon button-arrow"><use href="#icon-arrow"/></svg>
+              </a>
+              <a class="button button-secondary" href="{{ url_for('decrypt_page') }}">
+                <svg class="icon"><use href="#icon-unlock"/></svg>
+                Decrypt a file
+              </a>
+            </div>
+          </div>
+          <div class="hero-graphic" aria-hidden="true">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-glow"></div>
+            <div class="hero-shield">
+              <svg class="icon"><use href="#icon-shield"/></svg>
+              <span class="hero-lock"><svg class="icon"><use href="#icon-lock"/></svg></span>
+            </div>
+            <span class="orbit-dot dot-one"></span>
+            <span class="orbit-dot dot-two"></span>
+            <span class="orbit-dot dot-three"></span>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="File totals">
+          <article class="stat-card">
+            <div class="stat-topline">
+              <span class="stat-icon encrypted-icon"><svg class="icon"><use href="#icon-lock"/></svg></span>
+              <span class="stat-caption">ALL TIME</span>
+            </div>
+            <div class="stat-value">{{ encrypted_count }}</div>
+            <div class="stat-label">Files encrypted</div>
+            <div class="stat-foot"><span class="mini-dot encrypted-dot"></span> Secured in this workspace</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-topline">
+              <span class="stat-icon decrypted-icon"><svg class="icon"><use href="#icon-unlock"/></svg></span>
+              <span class="stat-caption">ALL TIME</span>
+            </div>
+            <div class="stat-value">{{ decrypted_count }}</div>
+            <div class="stat-label">Files decrypted</div>
+            <div class="stat-foot"><span class="mini-dot decrypted-dot"></span> Restored in this workspace</div>
+          </article>
+          <article class="stat-card security-card">
+            <div class="security-card-content">
+              <span class="stat-icon security-icon"><svg class="icon"><use href="#icon-shield"/></svg></span>
+              <div>
+                <div class="security-title">Strong by design</div>
+                <div class="security-description">AES-256-GCM protection</div>
+              </div>
+            </div>
+            <div class="security-meter"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="stat-foot">Your files stay on this device</div>
+          </article>
+        </section>
+
+        <section class="section-heading" id="actions">
+          <div>
+            <div class="eyebrow">GET STARTED</div>
+            <h2>What would you like to do?</h2>
+          </div>
+          <span class="section-hint">Choose an action to continue</span>
+        </section>
+
+        <section class="action-grid" aria-label="File actions">
+          <article class="action-card encrypt-card" id="encrypt-action">
+            <div class="action-card-top">
+              <span class="action-icon"><svg class="icon"><use href="#icon-lock"/></svg></span>
+              <span class="action-tag">AES-256-GCM</span>
+            </div>
+            <h3>Encrypt a file</h3>
+            <p>Protect a file with a password. Only someone with the correct password can restore it.</p>
+            <a class="text-link" href="{{ url_for('encrypt_page') }}">
+              Choose a file to encrypt <svg class="icon"><use href="#icon-arrow"/></svg>
+            </a>
+          </article>
+          <article class="action-card decrypt-card" id="decrypt-action">
+            <div class="action-card-top">
+              <span class="action-icon"><svg class="icon"><use href="#icon-unlock"/></svg></span>
+              <span class="action-tag">AUTHENTICATED</span>
+            </div>
+            <h3>Decrypt a file</h3>
+            <p>Restore a protected file with its original password. Modified files are rejected.</p>
+            <a class="text-link" href="{{ url_for('decrypt_page') }}">
+              Choose a file to decrypt <svg class="icon"><use href="#icon-arrow"/></svg>
+            </a>
+          </article>
+        </section>
+
+        <section class="activity-section" id="recent-activity">
+          <div class="activity-heading">
+            <div>
+              <div class="eyebrow">YOUR WORKSPACE</div>
+              <h2>Recent activity</h2>
+            </div>
+            <span class="activity-count">{{ recent_activities|length }} recent</span>
+          </div>
+
+          {% if recent_activities %}
+          <div class="activity-table-wrap">
+            <table class="activity-table">
+              <thead>
+                <tr>
+                  <th scope="col">ACTIVITY</th>
+                  <th scope="col">FILE</th>
+                  <th scope="col">DATE</th>
+                  <th scope="col">STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for activity in recent_activities %}
+                <tr>
+                  <td>
+                    <span class="table-action-icon {{ activity.kind }}">
+                      <svg class="icon">
+                        <use href="{{ '#icon-lock' if activity.kind == 'encrypted' else '#icon-unlock' }}"/>
+                      </svg>
+                    </span>
+                    {{ activity.action }}
+                  </td>
+                  <td class="file-cell"><svg class="icon"><use href="#icon-file"/></svg>{{ activity.name }}</td>
+                  <td class="date-cell">{{ activity.timestamp.strftime('%b %d, %Y %I:%M %p') }}</td>
+                  <td><span class="status-pill">Complete</span></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="empty-state">
+            <span class="empty-icon"><svg class="icon"><use href="#icon-clock"/></svg></span>
+            <strong>No activity yet</strong>
+            <p>Your encrypted and decrypted files will appear here.</p>
+          </div>
+          {% endif %}
+        </section>
+
+        <footer class="page-footer">
+          <span><svg class="icon"><use href="#icon-shield"/></svg> Your privacy is built in.</span>
+          <span>Files are processed in your local workspace.</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

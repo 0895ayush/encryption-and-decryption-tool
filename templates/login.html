@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Sign in | CipherVault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="tool-page">
+  <header class="tool-header">
+    <a class="tool-brand" href="{{ url_for('login_page') }}">
+      <span class="tool-brand-mark" aria-hidden="true">C</span>
+      <span><strong>CipherVault</strong><small>FILE ENCRYPTION TOOL</small></span>
+    </a>
+    <a class="tool-back-link" href="{{ url_for('register_page') }}">Create account</a>
+  </header>
+
+  <main class="auth-layout">
+    <section class="tool-card">
+      <div class="tool-eyebrow">PRIVATE WORKSPACE</div>
+      <h1>Welcome back</h1>
+      <p class="tool-intro">Sign in to access your files and operation history.</p>
+
+      {% if error %}
+      <div class="form-alert" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form class="file-form" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field-label" for="username">Username</label>
+        <input class="text-input" id="username" name="username" type="text"
+               autocomplete="username" required>
+
+        <label class="field-label" for="password">Password</label>
+        <input class="text-input" id="password" name="password" type="password"
+               maxlength="1024" autocomplete="current-password" required>
+
+        <button class="button button-primary form-submit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch">New to CipherVault? <a href="{{ url_for('register_page') }}">Create an account</a></p>
+    </section>
+  </main>
+</body>
+</html>

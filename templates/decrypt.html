@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Decrypt a file | CipherVault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="tool-page">
+  <header class="tool-header">
+    <a class="tool-brand" href="{{ url_for('dashboard') }}">
+      <span class="tool-brand-mark" aria-hidden="true">C</span>
+      <span><strong>CipherVault</strong><small>FILE ENCRYPTION TOOL</small></span>
+    </a>
+    <a class="tool-back-link" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  </header>
+
+  <main class="tool-layout">
+    <section class="tool-card">
+      <div class="tool-eyebrow">
+        <span class="tool-icon decrypt-tool-icon" aria-hidden="true">
+          <svg class="icon"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg>
+        </span>
+        RESTORE YOUR FILE
+      </div>
+      <h1>Decrypt a file</h1>
+      <p class="tool-intro">Select a CipherVault `.enc` file and enter the password used to encrypt it.</p>
+
+      {% if error %}
+      <div class="form-alert" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form class="file-form" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field-label" for="file">Encrypted file <span>Required</span></label>
+        <input class="file-input" id="file" name="file" type="file" accept=".enc" required>
+
+        <label class="field-label" for="password">Password <span>Required</span></label>
+        <input class="text-input" id="password" name="password" type="password"
+               maxlength="1024" autocomplete="current-password" required>
+
+        <button class="button button-primary decrypt-submit" type="submit">
+          Decrypt and download <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+
+      <div class="tool-notice">
+        <span class="notice-check" aria-hidden="true">OK</span>
+        Output is created only after the file passes authentication.
+      </div>
+    </section>
+
+    <aside class="tool-aside decrypt-aside">
+      <div class="aside-lock" aria-hidden="true">
+        <svg class="icon"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </div>
+      <div class="eyebrow">AUTHENTICATION CHECK</div>
+      <h2>Your original file stays safe.</h2>
+      <p>The password is used to verify and decrypt the file. If it is incorrect or the file was changed, no decrypted file is written.</p>
+      <div class="aside-divider"></div>
+      <div class="aside-fact"><span class="fact-dot"></span><span><strong>Original filename restored</strong><br>The saved download uses the source name.</span></div>
+      <div class="aside-fact"><span class="fact-dot"></span><span><strong>No overwrites</strong><br>Existing files are left untouched.</span></div>
+    </aside>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

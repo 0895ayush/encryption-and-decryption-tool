@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Operation history | CipherVault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="history-page">
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+    </symbol>
+    <symbol id="icon-unlock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3"/>
+    </symbol>
+  </svg>
+  <header class="history-header">
+    <a class="tool-brand" href="{{ url_for('dashboard') }}">
+      <span class="tool-brand-mark" aria-hidden="true">C</span>
+      <span><strong>CipherVault</strong><small>FILE ENCRYPTION TOOL</small></span>
+    </a>
+    <div class="account-controls">
+      <a class="tool-back-link" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+      <form action="{{ url_for('logout') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="logout-button" type="submit">Sign out</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="history-content">
+    <div class="eyebrow">YOUR WORKSPACE</div>
+    <h1>Operation history</h1>
+    <p class="history-intro">Successful encryption and decryption activity recorded in this workspace.</p>
+
+    <section class="history-card" aria-label="File operation history">
+      {% if operations %}
+      <div class="activity-table-wrap">
+        <table class="activity-table history-table">
+          <thead>
+            <tr>
+              <th scope="col">OPERATION</th>
+              <th scope="col">ORIGINAL FILE</th>
+              <th scope="col">SAVED AS</th>
+              <th scope="col">DATE</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for operation in operations %}
+            <tr>
+              <td>
+                <span class="table-action-icon {{ operation.operation_type }}">
+                  <svg class="icon">
+                    <use href="{{ '#icon-lock' if operation.operation_type == 'encrypt' else '#icon-unlock' }}"/>
+                  </svg>
+                </span>
+                {{ 'Encrypted' if operation.operation_type == 'encrypt' else 'Decrypted' }}
+              </td>
+              <td class="file-cell">{{ operation.original_filename }}</td>
+              <td class="file-cell">{{ operation.stored_filename }}</td>
+              <td class="date-cell">{{ operation.created_at.strftime('%b %d, %Y %I:%M %p') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state history-empty">
+        <strong>No operations recorded yet</strong>
+        <p>Completed file encryption and decryption will appear here.</p>
+        <a class="button button-primary" href="{{ url_for('encrypt_page') }}">Encrypt a file</a>
+      </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
